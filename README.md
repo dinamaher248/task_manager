@@ -81,19 +81,22 @@ The application relies on the **JSONPlaceholder** mock REST API for demonstratio
 ## Screenshots
 
 ### Login
-![Login](screenshots/login.png)
+![Login](assets/screanshots/login.png)
 
 ### Register
-![Register](screenshots/register.png)
+![Register](assets/screanshots/register.png)
 
 ### Projects
-![Projects](screenshots/projects.png)
+![Projects](assets/screanshots/projects.png)
 
 ### Project Details
-![Project Details](screenshots/project_details.png)
+![Project Details](assets/screanshots/project_details.png)
+
+### Project Details With Tasks
+![Project Details With Tasks](assets/screanshots/project_details_with_tasks.png)
 
 ### Profile
-![Profile](screenshots/profile.png)
+![Profile](assets/screanshots/profile.png)
 
 ## Installation
 
