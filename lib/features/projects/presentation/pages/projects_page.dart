@@ -3,16 +3,15 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/di/injection_container.dart';
 import '../../../../core/theme/colors.dart';
-import '../../../../core/theme/typography.dart';
 import '../../../../core/widgets/ambient_background.dart';
 import '../../../../core/widgets/empty_state.dart';
 import '../../../../core/widgets/error_view.dart';
 import '../../../../core/widgets/loading_view.dart';
-import '../../../../core/widgets/sol_logo.dart';
 import '../../../../core/routes/routes.dart';
 import '../../../tasks/presentation/pages/project_details_page.dart';
 import '../cubit/projects_cubit.dart';
 import '../widgets/project_card.dart';
+import '../widgets/projects_header_widget.dart';
 
 /// Home / Projects screen.
 class ProjectsPage extends StatelessWidget {
@@ -39,31 +38,7 @@ class _ProjectsBody extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(22, 22, 22, 10),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    const SolLogo(),
-                    Text('PROJECTS', style: AppTypography.mono()),
-                  ],
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 22),
-                child: ShaderMask(
-                  shaderCallback: (rect) => AppColors.headlineGradient.createShader(rect),
-                  child: Text('Your Workspace', style: AppTypography.display(size: 24)),
-                ),
-              ),
-              const SizedBox(height: 4),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 22),
-                child: Text(
-                  'Everything you and your collaborators are building.',
-                  style: AppTypography.body(color: AppColors.white50),
-                ),
-              ),
+              const ProjectsHeaderWidget(),
               const SizedBox(height: 18),
               Expanded(
                 child: BlocBuilder<ProjectsCubit, ProjectsState>(

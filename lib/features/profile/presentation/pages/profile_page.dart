@@ -1,14 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import '../../../../core/theme/colors.dart';
 import '../../../../core/theme/typography.dart';
 import '../../../../core/widgets/ambient_background.dart';
-import '../../../../core/widgets/glass_card.dart';
 import '../../../../core/widgets/gradient_button.dart';
 import '../../../auth/presentation/cubit/auth_cubit.dart';
 import '../../../login/presentation/pages/login_page.dart';
+import '../widgets/profile_card_widget.dart';
 
 /// Profile / Settings screen.
 class ProfilePage extends StatelessWidget {
@@ -48,55 +47,7 @@ class ProfilePage extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 26),
-                    GlassCard(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            children: [
-                              Container(
-                                width: 56,
-                                height: 56,
-                                decoration: const BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  gradient: AppColors.ctaGradient,
-                                ),
-                                child: Center(
-                                  child: Text(
-                                    _initials(user?.fullName ?? '?'),
-                                    style: const TextStyle(
-                                      color: Color(0xFF08060F),
-                                      fontWeight: FontWeight.w700,
-                                      fontSize: 20,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                              const SizedBox(width: 16),
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      user?.fullName ?? 'Guest creator',
-                                      style: AppTypography.display(size: 17),
-                                    ),
-                                    const SizedBox(height: 4),
-                                    Text(
-                                      user?.email ?? '—',
-                                      style: AppTypography.body(
-                                        size: 13,
-                                        color: AppColors.white50,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
-                    ),
+                    ProfileCardWidget(user: user),
                     const SizedBox(height: 26),
                     GradientButton(
                       label: 'Log out',
@@ -110,35 +61,6 @@ class ProfilePage extends StatelessWidget {
         ),
       ),
     );
-  }
-
-  Widget _infoRow(FaIconData icon, String label, String value) {
-    return Row(
-      children: [
-        FaIcon(icon, size: 13, color: AppColors.white30),
-        const SizedBox(width: 10),
-        Text(
-          label,
-          style: AppTypography.body(size: 13, color: AppColors.white30),
-        ),
-        const Spacer(),
-        Text(
-          value,
-          style: AppTypography.body(
-            size: 13.5,
-            color: AppColors.white70,
-            weight: FontWeight.w600,
-          ),
-        ),
-      ],
-    );
-  }
-
-  String _initials(String name) {
-    final parts = name.trim().split(' ').where((p) => p.isNotEmpty).toList();
-    if (parts.isEmpty) return '?';
-    if (parts.length == 1) return parts.first[0].toUpperCase();
-    return '${parts.first[0]}${parts.last[0]}'.toUpperCase();
   }
 
   void _confirmLogout(BuildContext context) {

@@ -67,7 +67,7 @@ class MyApp extends StatelessWidget {
           // The SOL identity is dark-only by design (see core/theme/colors.dart),
           // so we pin the theme instead of following the system setting.
           themeMode: ThemeMode.dark,
-          initialRoute: Routes.home,
+          initialRoute: Routes.splash,
           onGenerateRoute: AppRouter.generateRoute,
           localizationsDelegates: context.localizationDelegates,
           supportedLocales: context.supportedLocales,
